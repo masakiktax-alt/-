@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>休講判断モニター｜日立市</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface2: #edf0f5;
+  --border: rgba(26,58,107,0.10); --border-md: rgba(26,58,107,0.20);
+  --text: #1a2a40; --text-muted: #4a5f7a; --text-hint: #8096b0;
+  --navy: #1a3a6b; --navy-light: #2a5298;
+  --green-bg: #eaf3e8; --green-bd: #2e7d32; --green-tx: #1b5e20;
+  --amber-bg: #fff8e6; --amber-bd: #e65100; --amber-tx: #bf360c;
+  --red-bg:   #fdecea; --red-bd:   #c62828; --red-tx:   #7f0000;
+  --blue-bg:  #e8eef7; --blue-bd:  #1a3a6b; --blue-tx:  #0d2a52;
+  --gray-bg:  #edf0f5; --gray-bd:  #8096b0; --gray-tx:  #3a4f6a;
+  --r: 4px; --rs: 3px;
+  --font: 'Noto Serif JP', 'Noto Sans JP', 'Hiragino Mincho ProN', serif;
+}
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; padding: 0; }
+a { color: inherit; text-decoration: none; }
+
+/* ヘッダーバー */
+.site-header { background: var(--navy); padding: 0 2rem; display: flex; align-items: center; height: 52px; }
+.site-header-logo { font-size: 13px; color: rgba(255,255,255,0.85); letter-spacing: 0.05em; font-weight: 400; }
+.site-header-logo span { color: #fff; font-weight: 500; }
+
+.wrap { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+.hd { margin-bottom: 2.5rem; border-bottom: 2px solid var(--navy); padding-bottom: 1.25rem; }
+.hd h1 { font-size: 20px; font-weight: 500; color: var(--navy); letter-spacing: 0.04em; }
+.hd-sub { font-size: 12.5px; color: var(--text-hint); margin-top: 5px; letter-spacing: 0.03em; }
+.hd-meta { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.last-update { font-size: 11.5px; color: var(--text-hint); font-family: 'Noto Sans JP', sans-serif; }
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 14px; font-size: 12px; font-family: 'Noto Sans JP', sans-serif; color: var(--navy); background: var(--surface); border: 1px solid var(--border-md); border-radius: var(--rs); cursor: pointer; transition: background 0.12s; letter-spacing: 0.03em; }
+.btn:hover { background: var(--surface2); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn svg { width: 12px; height: 12px; }
+
+.sec { margin-bottom: 20px; }
+.sec-label { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-light); margin-bottom: 8px; font-family: 'Noto Sans JP', sans-serif; border-left: 3px solid var(--navy); padding-left: 8px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 1.25rem 1.5rem; border-top: 3px solid var(--navy); }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.card-title { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.03em; font-family: 'Noto Sans JP', sans-serif; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 2px; font-size: 11px; font-weight: 500; border: 1px solid; font-family: 'Noto Sans JP', sans-serif; letter-spacing: 0.04em; }
+.b-ok    { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+.b-alert { background: var(--red-bg);   border-color: var(--red-bd);   color: var(--red-tx); }
+.b-warn  { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+.b-gray  { background: var(--gray-bg);  border-color: var(--gray-bd);  color: var(--gray-tx); }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.d-ok    { background: var(--green-bd); }
+.d-alert { background: var(--red-bd); }
+.d-warn  { background: var(--amber-bd); }
+.d-gray  { background: var(--gray-bd); }
+.st-main { font-size: 16px; font-weight: 500; margin-bottom: 4px; color: var(--navy); letter-spacing: 0.03em; }
+.st-sub  { font-size: 12.5px; color: var(--text-muted); line-height: 1.7; font-family: 'Noto Sans JP', sans-serif; }
+.item-list { display: grid; gap: 5px; margin-top: 12px; }
+.item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: var(--rs); font-size: 12.5px; border: 1px solid; font-family: 'Noto Sans JP', sans-serif; }
+.i-ok    { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+.i-alert { background: var(--red-bg);   border-color: var(--red-bd);   color: var(--red-tx); }
+.i-warn  { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-tx); }
+.item-name { flex: 1; font-weight: 500; }
+.item-state { font-size: 11.5px; }
+.dv { height: 1px; background: var(--border); margin: 13px 0; }
+.ext-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.ext-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; font-size: 12px; background: var(--navy); color: #fff; border-radius: var(--rs); transition: opacity 0.12s; letter-spacing: 0.04em; font-family: 'Noto Sans JP', sans-serif; }
+.ext-link:hover { opacity: 0.8; }
+.src-link { font-size: 11.5px; color: var(--navy-light); font-family: 'Noto Sans JP', sans-serif; }
+.src-link:hover { color: var(--navy); text-decoration: underline; }
+.sk { background: var(--surface2); border-radius: 2px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@media (max-width: 480px) { .wrap { padding: 1.5rem 1rem 2rem; } .st-main { font-size: 15px; } .card { padding: 1rem 1.1rem; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+  <span class="site-header-logo"><span>茨城キリスト教大学</span>｜休講判断モニター</span>
+</header>
+<div class="wrap">
+
+<div class="hd">
+  <h1>休講判断モニター</h1>
+  <p class="hd-sub">日立市 ／ 常磐線（水戸〜いわき間）</p>
+  <div class="hd-meta">
+    <span class="last-update" id="last-update">読み込み中...</span>
+    <button class="btn" id="reload-btn" onclick="loadAll()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M13.5 8A5.5 5.5 0 1 1 8 2.5c1.8 0 3.4.87 4.4 2.2" stroke-linecap="round"/>
+        <path d="M12 2v3h3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      再取得
+    </button>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">気象警報（気象庁）</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">日立市の現在の警報・注意報</span>
+      <span class="badge b-gray" id="w-badge"><span class="dot d-gray"></span>取得中</span>
+    </div>
+    <div id="w-body">
+      <div class="sk" style="height:15px;width:55%;margin-bottom:8px;"></div>
+      <div class="sk" style="height:13px;width:38%;"></div>
+    </div>
+    <div class="dv"></div>
+    <a class="src-link" href="https://www.jma.go.jp/bosai/warning/#area_type=class20s&area_code=0820200" target="_blank">気象庁 公式ページで確認</a>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">常磐線 運行情報</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="card-title">水戸〜いわき間</span>
+      <span class="badge b-gray" id="t-badge"><span class="dot d-gray"></span>取得中</span>
+    </div>
+    <div id="t-body">
+      <div class="sk" style="height:15px;width:45%;margin-bottom:8px;"></div>
+      <div class="sk" style="height:13px;width:30%;"></div>
+    </div>
+    <div class="dv"></div>
+    <div class="ext-links">
+      <a class="ext-link" href="https://transit.yahoo.co.jp/diainfo/59/60" target="_blank">
+        Yahoo!路線情報
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h8v8M10 2 2 10" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">休講対象警報チェックリスト</div>
+  <div class="card">
+    <div id="cl-body">
+      <div class="sk" style="height:34px;border-radius:8px;margin-bottom:5px;"></div>
+      <div class="sk" style="height:34px;border-radius:8px;margin-bottom:5px;"></div>
+      <div class="sk" style="height:34px;border-radius:8px;"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbzS-7XBAfMe3IWb3uuBSOWMVUKfmXoWoqhUpQ7LjjqvcoEkeRMykWWsuNvhmkx9tvmIYw/exec";
+
+const WARNINGS_DEF = [
+  ["04","暴風警報"],["05","暴風雪警報"],
+  ["32","大雨特別警報"],["33","大雪特別警報"],["34","波浪特別警報"],
+  ["35","暴風特別警報"],["36","暴風雪特別警報"],
+  ["37","高潮特別警報"],["38","波浪特別警報(沿岸)"]
+];
+
+function fmt(d) {
+  return d.toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+function setWeather(w) {
+  const badge = document.getElementById('w-badge');
+  const body  = document.getElementById('w-body');
+  const cl    = document.getElementById('cl-body');
+
+  if (!w.ok) {
+    badge.className = 'badge b-warn';
+    badge.innerHTML = '<span class="dot d-warn"></span>取得失敗';
+    body.innerHTML  = '<p class="st-main" style="color:var(--amber-tx)">データを取得できませんでした</p>'
+                    + '<p class="st-sub">GASのデプロイURLまたはネットワークをご確認ください。</p>';
+    cl.innerHTML = '<div class="item i-warn"><span class="dot d-warn"></span><span class="item-name">気象データの取得に失敗しました</span></div>';
+    return;
+  }
+
+  if (w.hasAlert) {
+    badge.className = 'badge b-alert';
+    badge.innerHTML = '<span class="dot d-alert"></span>警報発令中';
+    body.innerHTML  = '<p class="st-main" style="color:var(--red-tx)">休講対象の警報が発令されています</p>'
+                    + '<div class="item-list">'
+                    + w.activeWarnings.map(aw =>
+                        `<div class="item i-alert"><span class="dot d-alert"></span><span class="item-name">${aw.name}</span><span class="item-state">${aw.status}</span></div>`
+                      ).join('')
+                    + '</div>';
+  } else {
+    badge.className = 'badge b-ok';
+    badge.innerHTML = '<span class="dot d-ok"></span>異常なし';
+    body.innerHTML  = '<p class="st-main">現在、休講対象の警報はありません</p>'
+                    + (w.otherCount > 0
+                        ? `<p class="st-sub">その他の注意報等 ${w.otherCount} 件（休講対象外）</p>`
+                        : '<p class="st-sub">警報・注意報の発表はありません</p>');
+  }
+
+  cl.innerHTML = '<div class="item-list">'
+    + WARNINGS_DEF.map(([code, name]) => {
+        const hit = w.activeWarnings && w.activeWarnings.find(a => a.code === code);
+        return `<div class="item ${hit ? 'i-alert' : 'i-ok'}">
+          <span class="dot ${hit ? 'd-alert' : 'd-ok'}"></span>
+          <span class="item-name">${name}</span>
+          <span class="item-state">${hit ? hit.status : '発表なし'}</span>
+        </div>`;
+      }).join('')
+    + '</div>';
+}
+
+function setTrain(t) {
+  const badge = document.getElementById('t-badge');
+  const body  = document.getElementById('t-body');
+
+  if (!t.ok) {
+    badge.className = 'badge b-warn';
+    badge.innerHTML = '<span class="dot d-warn"></span>取得失敗';
+    body.innerHTML  = '<p class="st-main" style="color:var(--amber-tx)">データを取得できませんでした</p>'
+                    + '<p class="st-sub">GASのデプロイURLまたはネットワークをご確認ください。</p>';
+    return;
+  }
+
+  if (t.isSuspended) {
+    badge.className = 'badge b-alert';
+    badge.innerHTML = `<span class="dot d-alert"></span>${t.statusText}`;
+    body.innerHTML  = `<p class="st-main" style="color:var(--red-tx)">${t.statusText}</p>`
+                    + '<p class="st-sub">休講対象の運行停止が発生しています。公式情報をご確認ください。</p>';
+  } else {
+    badge.className = 'badge b-ok';
+    badge.innerHTML = `<span class="dot d-ok"></span>${t.statusText}`;
+    body.innerHTML  = `<p class="st-main">${t.statusText}</p>`
+                    + '<p class="st-sub">運行停止・運休は検知されていません</p>';
+  }
+}
+
+function loadAll() {
+  const btn = document.getElementById('reload-btn');
+  btn.disabled = true;
+  document.getElementById('last-update').textContent = '取得中...';
+
+  const cbName = '_cb_' + Date.now();
+  const script = document.createElement('script');
+  const timer = setTimeout(() => {
+    document.getElementById('last-update').textContent = '取得失敗 — ' + fmt(new Date());
+    setWeather({ ok: false });
+    setTrain({ ok: false });
+    btn.disabled = false;
+    delete window[cbName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+  }, 15000);
+
+  window[cbName] = function(data) {
+    clearTimeout(timer);
+    delete window[cbName];
+    if (script.parentNode) script.parentNode.removeChild(script);
+    setWeather(data.weather);
+    setTrain(data.train);
+    document.getElementById('last-update').textContent = '最終取得：' + fmt(new Date(data.fetchedAt));
+    btn.disabled = false;
+  };
+
+  script.src = API_URL + '?callback=' + cbName;
+  document.head.appendChild(script);
+}
+
+loadAll();
+</script>
+</body>
+</html>
